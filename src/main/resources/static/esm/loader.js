@@ -51,7 +51,7 @@ function b(s = document) {
   g(s), m(s), h(s), p(s), l(s), f(s);
 }
 const y = {
-  "site-charts": () => import("./chunks/site-charts-D3VN8FNy.js"),
+  "site-charts": () => import("./chunks/site-charts-DOOS2QPF.js"),
   "traffic-statistics": () => import("./chunks/traffic-statistics-DH_2wlV-.js"),
   "activity-statistics": () => import("./chunks/activity-statistics-CMHG2P4Z.js"),
   "umami-metrics": () => import("./chunks/umami-metrics-CZyGeIA1.js"),

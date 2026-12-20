@@ -1,7 +1,7 @@
-import { i as at, a as st, E as k, x as d, b as J, n as et, r as N, t as nt } from "./lit-DwgqLyPI.js";
+import { i as at, a as st, E as _, x as d, b as J, n as et, r as V, t as nt } from "./lit-DwgqLyPI.js";
 import { s as it, T as ot, o as rt, f as lt } from "./tokens-Dvt0CGho.js";
 import { l as dt } from "./chart-loader-Cl6oPrA-.js";
-import { i as Q, h as S, f as tt, a as H, b as j, c as B } from "./utils-DiE0_EyB.js";
+import { i as Q, h as T, f as tt, a as B, b as j, c as E } from "./utils-DiE0_EyB.js";
 const ct = [
   it,
   at`
@@ -651,6 +651,9 @@ const ct = [
       grid-template-columns: auto 1fr;
       grid-template-rows: auto 1fr auto;
       gap: 6px 8px;
+      /* Reserve room for the hover scale so the rightmost/topmost cells are not
+         clipped and no extra scrollbar is created by the enlarged cell. */
+      padding: 6px;
     }
 
     .heatmap__months {
@@ -672,7 +675,7 @@ const ct = [
       grid-column: 1;
       grid-row: 2;
       display: grid;
-      grid-template-rows: repeat(7, var(--hm-cell, 12px));
+      grid-template-rows: repeat(7, 1fr);
       row-gap: var(--hm-gap, 3px);
       padding-right: 4px;
       font-size: 10.5px;
@@ -682,8 +685,9 @@ const ct = [
     }
 
     .heatmap__weekday {
-      height: var(--hm-cell, 12px);
-      line-height: var(--hm-cell, 12px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .heatmap__weekday.is-hidden {
@@ -699,13 +703,13 @@ const ct = [
 
     .heatmap__column {
       display: grid;
-      grid-template-rows: repeat(7, var(--hm-cell, 12px));
+      grid-template-rows: repeat(7, auto);
       row-gap: var(--hm-gap, 3px);
     }
 
     .heatmap__day {
-      width: var(--hm-cell, 12px);
-      height: var(--hm-cell, 12px);
+      width: 100%;
+      aspect-ratio: 1;
       border-radius: 2.5px;
       background: var(--ds-heatmap-l0);
       box-shadow: inset 0 0 0 1px var(--ds-heatmap-ring);
@@ -1014,12 +1018,12 @@ const ct = [
     }
   `
 ];
-var pt = Object.defineProperty, ht = Object.getOwnPropertyDescriptor, M = (t, e, i, s) => {
-  for (var n = s > 1 ? void 0 : s ? ht(e, i) : e, c = t.length - 1, a; c >= 0; c--)
-    (a = t[c]) && (n = (s ? a(e, i, n) : a(n)) || n);
-  return s && n && pt(e, i, n), n;
+var pt = Object.defineProperty, ht = Object.getOwnPropertyDescriptor, z = (a, t, o, s) => {
+  for (var n = s > 1 ? void 0 : s ? ht(t, o) : t, c = a.length - 1, e; c >= 0; c--)
+    (e = a[c]) && (n = (s ? e(t, o, n) : e(n)) || n);
+  return s && n && pt(t, o, n), n;
 };
-const W = 1440 * 60 * 1e3, mt = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"], ut = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"], gt = [
+const L = 1440 * 60 * 1e3, mt = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"], gt = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"], ut = [
   "#2563eb",
   "#0ea5e9",
   "#10b981",
@@ -1048,16 +1052,16 @@ const W = 1440 * 60 * 1e3, mt = ["周日", "周一", "周二", "周三", "周四
   clock: J`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
   download: J`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`
 };
-let T = class extends st {
+let S = class extends st {
   constructor() {
-    super(), this.dataTypes = "overview,tags,categories,articles,monthlyTrend,comments,topArticles", this.accentColor = "", this.compact = !1, this.loading = !0, this.exporting = !1, this.error = null, this.chartData = null, this.activeTagIndex = null, this.pinnedTagIndex = null, this.categoriesExpanded = !1, this.heatmapFilter = "all", this.heatmapCellPx = 12, this.tooltip = {
+    super(), this.dataTypes = "overview,tags,categories,articles,monthlyTrend,comments,topArticles", this.accentColor = "", this.compact = !1, this.loading = !0, this.exporting = !1, this.error = null, this.chartData = null, this.activeTagIndex = null, this.pinnedTagIndex = null, this.categoriesExpanded = !1, this.heatmapFilter = "all", this.tooltip = {
       visible: !1,
       below: !1,
       x: -9999,
       y: -9999,
       dateLabel: "",
       detail: ""
-    }, this.tagsChart = null, this.monthlyChart = null, this.commentsChart = null, this.chartMountSeq = 0, this.observedHeatmapEl = null, this.themeController = new ot(this, () => {
+    }, this.tagsChart = null, this.monthlyChart = null, this.commentsChart = null, this.chartMountSeq = 0, this.themeController = new ot(this, () => {
       this.syncChartThemes();
     });
   }
@@ -1067,72 +1071,72 @@ let T = class extends st {
     });
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), this.stopVisibility?.(), this.stopVisibility = void 0, this.chartMountSeq += 1, this.destroyCharts(), this.heatmapResizeObserver?.disconnect(), this.heatmapResizeObserver = void 0, this.observedHeatmapEl = null;
+    super.disconnectedCallback(), this.stopVisibility?.(), this.stopVisibility = void 0, this.chartMountSeq += 1, this.destroyCharts();
   }
-  updated(t) {
-    t.has("accentColor") && (this.applyAccentOverride(), this.syncChartThemes()), (t.has("chartData") || t.has("dataTypes") || t.has("loading")) && !this.loading && this.chartData && (this.applyAccentOverride(), this.mountCharts(), this.attachHeatmapObserver());
+  updated(a) {
+    a.has("accentColor") && (this.applyAccentOverride(), this.syncChartThemes()), (a.has("chartData") || a.has("dataTypes") || a.has("loading")) && !this.loading && this.chartData && (this.applyAccentOverride(), this.mountCharts());
   }
   applyAccentOverride() {
-    const t = Q(this.accentColor) ? this.accentColor.trim() : Q(this.chartData?.accentColor || "") ? this.chartData.accentColor.trim() : "";
-    t && t.toLowerCase() !== "#2563eb" && this.style.setProperty("--ds-custom-accent", t);
+    const a = Q(this.accentColor) ? this.accentColor.trim() : Q(this.chartData?.accentColor || "") ? this.chartData.accentColor.trim() : "";
+    a && a.toLowerCase() !== "#2563eb" && this.style.setProperty("--ds-custom-accent", a);
   }
   resolveAccentHex() {
     if (Q(this.accentColor)) return this.accentColor.trim();
-    const t = getComputedStyle(this).getPropertyValue("--ds-accent").trim();
-    return Q(t) ? t : this.themeController.mode === "dark" ? "#60a5fa" : "#2563eb";
+    const a = getComputedStyle(this).getPropertyValue("--ds-accent").trim();
+    return Q(a) ? a : this.themeController.mode === "dark" ? "#60a5fa" : "#2563eb";
   }
   get enabledTypes() {
-    const t = (this.dataTypes || "").trim();
-    return t ? t.split(",").map((e) => e.trim()).filter(Boolean) : ["overview", "tags", "categories", "articles", "monthlyTrend", "comments", "topArticles"];
+    const a = (this.dataTypes || "").trim();
+    return a ? a.split(",").map((t) => t.trim()).filter(Boolean) : ["overview", "tags", "categories", "articles", "monthlyTrend", "comments", "topArticles"];
   }
   get palette() {
-    const t = this.themeController.mode === "dark" ? vt : gt;
-    return [this.resolveAccentHex(), ...t.slice(1)];
+    const a = this.themeController.mode === "dark" ? vt : ut;
+    return [this.resolveAccentHex(), ...a.slice(1)];
   }
   get normalizedTags() {
-    return (this.chartData?.tags || []).map((e) => ({
-      name: e.name ?? e.spec?.displayName ?? e.metadata?.name ?? "未命名标签",
-      count: Number(e.count ?? e.total ?? e.status?.visiblePostCount ?? 0),
-      permalink: e.permalink ?? e.status?.permalink
-    })).filter((e) => e.count > 0).sort((e, i) => i.count - e.count);
+    return (this.chartData?.tags || []).map((t) => ({
+      name: t.name ?? t.spec?.displayName ?? t.metadata?.name ?? "未命名标签",
+      count: Number(t.count ?? t.total ?? t.status?.visiblePostCount ?? 0),
+      permalink: t.permalink ?? t.status?.permalink
+    })).filter((t) => t.count > 0).sort((t, o) => o.count - t.count);
   }
   get normalizedCategories() {
-    return (this.chartData?.categories || []).map((e) => ({
-      name: e.name ?? e.spec?.displayName ?? e.metadata?.name ?? "未命名分类",
-      count: Number(e.total ?? e.count ?? e.status?.visiblePostCount ?? 0),
-      permalink: e.permalink ?? e.status?.permalink
-    })).filter((e) => e.count > 0).sort((e, i) => i.count - e.count);
+    return (this.chartData?.categories || []).map((t) => ({
+      name: t.name ?? t.spec?.displayName ?? t.metadata?.name ?? "未命名分类",
+      count: Number(t.total ?? t.count ?? t.status?.visiblePostCount ?? 0),
+      permalink: t.permalink ?? t.status?.permalink
+    })).filter((t) => t.count > 0).sort((t, o) => o.count - t.count);
   }
   get normalizedComments() {
-    return (this.chartData?.comments || []).map((e) => ({
-      name: e.username || e.name || e.email || "匿名访客",
-      count: Number(e.count ?? 0)
-    })).filter((e) => e.count > 0).sort((e, i) => i.count - e.count).slice(0, 10);
+    return (this.chartData?.comments || []).map((t) => ({
+      name: t.username || t.name || t.email || "匿名访客",
+      count: Number(t.count ?? 0)
+    })).filter((t) => t.count > 0).sort((t, o) => o.count - t.count).slice(0, 10);
   }
   get normalizedTopArticles() {
-    return (this.chartData?.top10Articles || []).map((e) => ({
-      name: e.name || "未命名文章",
-      views: Number(e.views ?? e.count ?? 0),
-      permalink: e.permalink
-    })).filter((e) => e.views > 0).sort((e, i) => i.views - e.views).slice(0, 10);
+    return (this.chartData?.top10Articles || []).map((t) => ({
+      name: t.name || "未命名文章",
+      views: Number(t.views ?? t.count ?? 0),
+      permalink: t.permalink
+    })).filter((t) => t.views > 0).sort((t, o) => o.views - t.views).slice(0, 10);
   }
   get normalizedMonthlyTrend() {
     if (Array.isArray(this.chartData?.monthlyTrend) && this.chartData.monthlyTrend.length > 0)
       return this.chartData.monthlyTrend;
-    const t = /* @__PURE__ */ new Map(), e = /* @__PURE__ */ new Date(), i = [];
+    const a = /* @__PURE__ */ new Map(), t = /* @__PURE__ */ new Date(), o = [];
     for (let s = 11; s >= 0; s--) {
-      const n = new Date(e.getFullYear(), e.getMonth() - s, 1), c = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}`;
-      i.push(c), t.set(c, { articleCount: 0, momentCount: 0 });
+      const n = new Date(t.getFullYear(), t.getMonth() - s, 1), c = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}`;
+      o.push(c), a.set(c, { articleCount: 0, momentCount: 0 });
     }
     return (this.chartData?.articles || []).forEach((s) => {
       const n = s.date || s.name;
       if (!n) return;
       const c = new Date(n);
       if (Number.isNaN(c.valueOf())) return;
-      const a = `${c.getFullYear()}-${String(c.getMonth() + 1).padStart(2, "0")}`, y = t.get(a);
-      y && (y.articleCount += Number(s.articleTotal ?? s.total ?? s.count ?? 0), y.momentCount += Number(s.momentTotal ?? 0));
-    }), i.map((s) => {
-      const n = t.get(s);
+      const e = `${c.getFullYear()}-${String(c.getMonth() + 1).padStart(2, "0")}`, k = a.get(e);
+      k && (k.articleCount += Number(s.articleTotal ?? s.total ?? s.count ?? 0), k.momentCount += Number(s.momentTotal ?? 0));
+    }), o.map((s) => {
+      const n = a.get(s);
       return { month: s, articleCount: n.articleCount, momentCount: n.momentCount, total: n.articleCount + n.momentCount };
     });
   }
@@ -1140,8 +1144,8 @@ let T = class extends st {
     this.loading = !0, this.error = null;
     try {
       this.chartData = await lt();
-    } catch (t) {
-      this.error = t instanceof Error ? t.message : "请求失败";
+    } catch (a) {
+      this.error = a instanceof Error ? a.message : "请求失败";
     } finally {
       this.loading = !1;
     }
@@ -1150,39 +1154,39 @@ let T = class extends st {
     this.tagsChart?.destroy(), this.tagsChart = null, this.monthlyChart?.destroy(), this.monthlyChart = null, this.commentsChart?.destroy(), this.commentsChart = null;
   }
   getChartColors() {
-    const t = this.themeController.mode === "dark", e = this.resolveAccentHex();
+    const a = this.themeController.mode === "dark", t = this.resolveAccentHex();
     return {
-      dark: t,
-      accent: e,
-      accentSoft: S(e, t ? 0.22 : 0.14),
+      dark: a,
+      accent: t,
+      accentSoft: T(t, a ? 0.22 : 0.14),
       palette: this.palette,
-      surfaceSubtle: t ? "#14171f" : "#fafafa",
-      grid: t ? "rgba(255, 255, 255, 0.07)" : "rgba(113, 113, 122, 0.14)",
-      tick: t ? "#a1a1aa" : "#71717a",
-      textPrimary: t ? "#f4f4f5" : "#09090b",
-      tooltipBg: t ? "#222633" : "#18181b",
-      tooltipText: t ? "#f4f4f5" : "#fafafa",
-      tooltipBorder: t ? "rgba(255, 255, 255, 0.12)" : "rgba(255, 255, 255, 0.08)"
+      surfaceSubtle: a ? "#14171f" : "#fafafa",
+      grid: a ? "rgba(255, 255, 255, 0.07)" : "rgba(113, 113, 122, 0.14)",
+      tick: a ? "#a1a1aa" : "#71717a",
+      textPrimary: a ? "#f4f4f5" : "#09090b",
+      tooltipBg: a ? "#222633" : "#18181b",
+      tooltipText: a ? "#f4f4f5" : "#fafafa",
+      tooltipBorder: a ? "rgba(255, 255, 255, 0.12)" : "rgba(255, 255, 255, 0.08)"
     };
   }
   async mountCharts() {
-    const t = ++this.chartMountSeq;
+    const a = ++this.chartMountSeq;
     this.destroyCharts();
-    const e = this.renderRoot.querySelector("#tags-canvas"), i = this.renderRoot.querySelector("#monthly-trend-canvas"), s = this.renderRoot.querySelector("#comments-canvas"), n = this.normalizedTags, c = this.normalizedMonthlyTrend, a = this.normalizedComments;
-    if (!(!!(e && n.length > 0) || !!(i && c.length > 0) || !!(s && a.length > 0))) return;
+    const t = this.renderRoot.querySelector("#tags-canvas"), o = this.renderRoot.querySelector("#monthly-trend-canvas"), s = this.renderRoot.querySelector("#comments-canvas"), n = this.normalizedTags, c = this.normalizedMonthlyTrend, e = this.normalizedComments;
+    if (!(!!(t && n.length > 0) || !!(o && c.length > 0) || !!(s && e.length > 0))) return;
     const C = await dt();
-    if (t !== this.chartMountSeq || !this.isConnected) return;
+    if (a !== this.chartMountSeq || !this.isConnected) return;
     const l = this.getChartColors();
-    if (e && n.length > 0) {
-      const w = n.reduce((p, o) => p + o.count, 0);
-      this.tagsChart = new C(e, {
+    if (t && n.length > 0) {
+      const y = n.reduce((p, i) => p + i.count, 0);
+      this.tagsChart = new C(t, {
         type: "doughnut",
         data: {
           labels: n.map((p) => p.name),
           datasets: [
             {
               data: n.map((p) => p.count),
-              backgroundColor: n.map((p, o) => l.palette[o % l.palette.length]),
+              backgroundColor: n.map((p, i) => l.palette[i % l.palette.length]),
               borderWidth: 2,
               borderColor: l.surfaceSubtle,
               hoverOffset: 4
@@ -1207,18 +1211,18 @@ let T = class extends st {
               displayColors: !0,
               callbacks: {
                 label: (p) => {
-                  const o = Number(p.raw) || 0;
-                  return ` ${p.label}：${o} 篇 (${tt(o, w)})`;
+                  const i = Number(p.raw) || 0;
+                  return ` ${p.label}：${i} 篇 (${tt(i, y)})`;
                 }
               }
             }
           },
-          onHover: (p, o) => {
-            e.style.cursor = o.length > 0 ? "pointer" : "default", this.activeTagIndex = o.length > 0 ? o[0].index : null;
+          onHover: (p, i) => {
+            t.style.cursor = i.length > 0 ? "pointer" : "default", this.activeTagIndex = i.length > 0 ? i[0].index : null;
           },
-          onClick: (p, o) => {
-            if (o.length > 0) {
-              const m = o[0].index;
+          onClick: (p, i) => {
+            if (i.length > 0) {
+              const m = i[0].index;
               this.pinnedTagIndex = this.pinnedTagIndex === m ? null : m;
             } else
               this.pinnedTagIndex = null;
@@ -1226,11 +1230,11 @@ let T = class extends st {
         }
       });
     }
-    if (i && c.length > 0) {
-      const w = !!this.chartData?.enableMomentHeatmap && c.some((o) => o.momentCount > 0), p = [
+    if (o && c.length > 0) {
+      const y = !!this.chartData?.enableMomentHeatmap && c.some((i) => i.momentCount > 0), p = [
         {
           label: "文章发布",
-          data: c.map((o) => o.articleCount),
+          data: c.map((i) => i.articleCount),
           borderColor: l.accent,
           backgroundColor: l.accentSoft,
           borderWidth: 2,
@@ -1241,25 +1245,25 @@ let T = class extends st {
           pointBackgroundColor: l.accent
         }
       ];
-      if (w) {
-        const o = l.dark ? "#34d399" : "#10b981";
+      if (y) {
+        const i = l.dark ? "#34d399" : "#10b981";
         p.push({
           label: "瞬间发布",
           data: c.map((m) => m.momentCount),
-          borderColor: o,
-          backgroundColor: S(o, l.dark ? 0.16 : 0.1),
+          borderColor: i,
+          backgroundColor: T(i, l.dark ? 0.16 : 0.1),
           borderWidth: 1.8,
           fill: !0,
           tension: 0.35,
           pointRadius: 2.5,
           pointHoverRadius: 4.5,
-          pointBackgroundColor: o
+          pointBackgroundColor: i
         });
       }
-      this.monthlyChart = new C(i, {
+      this.monthlyChart = new C(o, {
         type: "line",
         data: {
-          labels: c.map((o) => `${Number(o.month.slice(5, 7))}月`),
+          labels: c.map((i) => `${Number(i.month.slice(5, 7))}月`),
           datasets: p
         },
         options: {
@@ -1290,25 +1294,25 @@ let T = class extends st {
               cornerRadius: 8,
               padding: 10,
               callbacks: {
-                title: (o) => {
-                  const m = o[0]?.dataIndex ?? 0;
+                title: (i) => {
+                  const m = i[0]?.dataIndex ?? 0;
                   return c[m]?.month || "";
                 },
-                label: (o) => ` ${o.dataset.label}：${o.raw} 条`
+                label: (i) => ` ${i.dataset.label}：${i.raw} 条`
               }
             }
           }
         }
       });
     }
-    if (s && a.length > 0) {
-      const w = (o) => a.map((m, x) => x === 0 ? o : x < 3 ? S(o, 0.72) : S(o, 0.35)), p = {
+    if (s && e.length > 0) {
+      const y = (i) => e.map((m, x) => x === 0 ? i : x < 3 ? T(i, 0.72) : T(i, 0.35)), p = {
         id: "dsBarValueLabels",
-        afterDatasetsDraw: (o) => {
-          const { ctx: m } = o, x = o.getDatasetMeta(0), V = this.getChartColors();
-          m.save(), m.font = "600 11.5px -apple-system, BlinkMacSystemFont, Inter, sans-serif", m.textBaseline = "middle", m.textAlign = "left", x.data.forEach((R, h) => {
-            const $ = a[h]?.count;
-            $ != null && (m.fillStyle = h < 3 ? V.textPrimary : V.tick, m.fillText(String($), R.x + 8, R.y));
+        afterDatasetsDraw: (i) => {
+          const { ctx: m } = i, x = i.getDatasetMeta(0), W = this.getChartColors();
+          m.save(), m.font = "600 11.5px -apple-system, BlinkMacSystemFont, Inter, sans-serif", m.textBaseline = "middle", m.textAlign = "left", x.data.forEach((I, h) => {
+            const $ = e[h]?.count;
+            $ != null && (m.fillStyle = h < 3 ? W.textPrimary : W.tick, m.fillText(String($), I.x + 8, I.y));
           }), m.restore();
         }
       };
@@ -1316,12 +1320,12 @@ let T = class extends st {
         type: "bar",
         plugins: [p],
         data: {
-          labels: a.map((o) => o.name.length > 14 ? `${o.name.slice(0, 14)}…` : o.name),
+          labels: e.map((i) => i.name.length > 14 ? `${i.name.slice(0, 14)}…` : i.name),
           datasets: [
             {
               label: "评论数",
-              data: a.map((o) => o.count),
-              backgroundColor: w(l.accent),
+              data: e.map((i) => i.count),
+              backgroundColor: y(l.accent),
               hoverBackgroundColor: l.accent,
               borderRadius: 5,
               borderSkipped: !1,
@@ -1361,12 +1365,12 @@ let T = class extends st {
               padding: 10,
               displayColors: !1,
               callbacks: {
-                title: (o) => a[o[0]?.dataIndex ?? 0]?.name || "",
-                label: (o) => `评论 ${H(Number(o.raw) || 0)} 条`
+                title: (i) => e[i[0]?.dataIndex ?? 0]?.name || "",
+                label: (i) => `评论 ${B(Number(i.raw) || 0)} 条`
               }
             }
           },
-          onHover: (o, m) => {
+          onHover: (i, m) => {
             s.style.cursor = m.length > 0 ? "pointer" : "default";
           }
         }
@@ -1374,41 +1378,25 @@ let T = class extends st {
     }
   }
   syncChartThemes() {
-    const t = this.getChartColors();
+    const a = this.getChartColors();
     if (this.tagsChart) {
-      const e = this.normalizedTags, i = this.tagsChart.data.datasets[0];
-      i.backgroundColor = e.map((n, c) => t.palette[c % t.palette.length]), i.borderColor = t.surfaceSubtle;
+      const t = this.normalizedTags, o = this.tagsChart.data.datasets[0];
+      o.backgroundColor = t.map((n, c) => a.palette[c % a.palette.length]), o.borderColor = a.surfaceSubtle;
       const s = this.tagsChart.options.plugins?.tooltip;
-      s && (s.backgroundColor = t.tooltipBg, s.titleColor = t.tooltipText, s.bodyColor = t.tooltipText, s.borderColor = t.tooltipBorder), this.tagsChart.update("none");
+      s && (s.backgroundColor = a.tooltipBg, s.titleColor = a.tooltipText, s.bodyColor = a.tooltipText, s.borderColor = a.tooltipBorder), this.tagsChart.update("none");
     }
     if (this.monthlyChart) {
-      const e = this.monthlyChart.data.datasets[0];
-      e && (e.borderColor = t.accent, e.backgroundColor = t.accentSoft);
-      const i = this.monthlyChart.options.scales?.x, s = this.monthlyChart.options.scales?.y;
-      i?.ticks && (i.ticks.color = t.tick), s?.ticks && (s.ticks.color = t.tick), s?.grid && (s.grid.color = t.grid), this.monthlyChart.update("none");
+      const t = this.monthlyChart.data.datasets[0];
+      t && (t.borderColor = a.accent, t.backgroundColor = a.accentSoft);
+      const o = this.monthlyChart.options.scales?.x, s = this.monthlyChart.options.scales?.y;
+      o?.ticks && (o.ticks.color = a.tick), s?.ticks && (s.ticks.color = a.tick), s?.grid && (s.grid.color = a.grid), this.monthlyChart.update("none");
     }
     if (this.commentsChart) {
-      const e = this.normalizedComments, i = this.commentsChart.data.datasets[0];
-      i.backgroundColor = e.map((c, a) => a === 0 ? t.accent : a < 3 ? S(t.accent, 0.72) : S(t.accent, 0.35)), i.hoverBackgroundColor = t.accent;
+      const t = this.normalizedComments, o = this.commentsChart.data.datasets[0];
+      o.backgroundColor = t.map((c, e) => e === 0 ? a.accent : e < 3 ? T(a.accent, 0.72) : T(a.accent, 0.35)), o.hoverBackgroundColor = a.accent;
       const s = this.commentsChart.options.scales?.x, n = this.commentsChart.options.scales?.y;
-      s?.grid && (s.grid.color = t.grid), s?.ticks && (s.ticks.color = t.tick), n?.ticks && (n.ticks.color = t.textPrimary), this.commentsChart.update("none");
+      s?.grid && (s.grid.color = a.grid), s?.ticks && (s.ticks.color = a.tick), n?.ticks && (n.ticks.color = a.textPrimary), this.commentsChart.update("none");
     }
-  }
-  attachHeatmapObserver() {
-    const t = this.renderRoot.querySelector(".heatmap-scroll");
-    if (!t || t === this.observedHeatmapEl) return;
-    this.heatmapResizeObserver?.disconnect(), this.observedHeatmapEl = t;
-    const e = () => {
-      const i = t.getBoundingClientRect();
-      if (i.width <= 0) return;
-      if (window.innerWidth <= 768) {
-        this.heatmapCellPx = 11;
-        return;
-      }
-      const s = 53, n = 24, c = 3, a = i.width - n - 8, y = Math.floor((a - (s - 1) * c) / s);
-      this.heatmapCellPx = Math.max(9, Math.min(14, y));
-    };
-    this.heatmapResizeObserver = new ResizeObserver(e), this.heatmapResizeObserver.observe(t), e();
   }
   /* ========================================================================
      High-DPI 2x Canvas PNG Export (Zero External Dependencies)
@@ -1417,96 +1405,96 @@ let T = class extends st {
     if (!(!this.chartData || this.exporting)) {
       this.exporting = !0;
       try {
-        const t = this.themeController.mode === "dark", e = this.resolveAccentHex(), i = 2, s = 920, n = 650, c = document.createElement("canvas");
-        c.width = s * i, c.height = n * i;
-        const a = c.getContext("2d");
-        if (!a) return;
-        a.scale(i, i);
-        const y = t ? "#090a0e" : "#f8fafc", C = t ? "#0e1015" : "#ffffff", l = t ? "#14171f" : "#fafafa", w = t ? "rgba(255,255,255,0.1)" : "#e4e4e7", p = t ? "#f4f4f5" : "#09090b", o = t ? "#a1a1aa" : "#71717a", m = "-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', sans-serif", x = (u, f, _, A, K) => {
-          a.beginPath(), a.roundRect(u, f, _, A, K);
+        const a = this.themeController.mode === "dark", t = this.resolveAccentHex(), o = 2, s = 920, n = 650, c = document.createElement("canvas");
+        c.width = s * o, c.height = n * o;
+        const e = c.getContext("2d");
+        if (!e) return;
+        e.scale(o, o);
+        const k = a ? "#090a0e" : "#f8fafc", C = a ? "#0e1015" : "#ffffff", l = a ? "#14171f" : "#fafafa", y = a ? "rgba(255,255,255,0.1)" : "#e4e4e7", p = a ? "#f4f4f5" : "#09090b", i = a ? "#a1a1aa" : "#71717a", m = "-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', sans-serif", x = (g, f, w, A, K) => {
+          e.beginPath(), e.roundRect(g, f, w, A, K);
         };
-        a.fillStyle = y, a.fillRect(0, 0, s, n), x(24, 24, s - 48, n - 48, 16), a.fillStyle = C, a.fill(), a.strokeStyle = w, a.lineWidth = 1, a.stroke();
-        const V = document.title ? document.title.slice(0, 32) : "站点数据统计";
-        a.fillStyle = p, a.font = `700 18px ${m}`, a.fillText(V, 52, 66), a.fillStyle = o, a.font = `400 12px ${m}`, a.fillText(`数据快照 · ${j(/* @__PURE__ */ new Date())}`, 52, 86), x(s - 170, 48, 118, 26, 13), a.fillStyle = S(e, t ? 0.2 : 0.1), a.fill(), a.fillStyle = e, a.font = `600 11.5px ${m}`, a.textAlign = "center", a.fillText("Halo Data Stats", s - 111, 65), a.textAlign = "left";
-        const R = this.chartData.summary, h = [
-          { label: "已发布文章", value: B(R?.totalPosts ?? this.normalizedTopArticles.length) },
-          { label: "全站总阅读", value: B(R?.totalViews ?? this.normalizedTopArticles.reduce((u, f) => u + f.views, 0)) },
-          { label: "累计评论", value: B(R?.totalComments ?? this.normalizedComments.reduce((u, f) => u + f.count, 0)) },
-          { label: "已运行天数", value: `${R?.runningDays ?? 0} 天` }
+        e.fillStyle = k, e.fillRect(0, 0, s, n), x(24, 24, s - 48, n - 48, 16), e.fillStyle = C, e.fill(), e.strokeStyle = y, e.lineWidth = 1, e.stroke();
+        const W = document.title ? document.title.slice(0, 32) : "站点数据统计";
+        e.fillStyle = p, e.font = `700 18px ${m}`, e.fillText(W, 52, 66), e.fillStyle = i, e.font = `400 12px ${m}`, e.fillText(`数据快照 · ${j(/* @__PURE__ */ new Date())}`, 52, 86), x(s - 170, 48, 118, 26, 13), e.fillStyle = T(t, a ? 0.2 : 0.1), e.fill(), e.fillStyle = t, e.font = `600 11.5px ${m}`, e.textAlign = "center", e.fillText("Halo Data Stats", s - 111, 65), e.textAlign = "left";
+        const I = this.chartData.summary, h = [
+          { label: "已发布文章", value: E(I?.totalPosts ?? this.normalizedTopArticles.length) },
+          { label: "全站总阅读", value: E(I?.totalViews ?? this.normalizedTopArticles.reduce((g, f) => g + f.views, 0)) },
+          { label: "累计评论", value: E(I?.totalComments ?? this.normalizedComments.reduce((g, f) => g + f.count, 0)) },
+          { label: "已运行天数", value: `${I?.runningDays ?? 0} 天` }
         ], $ = (s - 104 - 36) / 4;
-        h.forEach((u, f) => {
-          const _ = 52 + f * ($ + 12);
-          x(_, 108, $, 74, 10), a.fillStyle = l, a.fill(), a.strokeStyle = w, a.stroke(), a.fillStyle = o, a.font = `500 11.5px ${m}`, a.fillText(u.label, _ + 16, 133), a.fillStyle = p, a.font = `700 22px ${m}`, a.fillText(u.value, _ + 16, 164);
-        }), x(52, 200, s - 104, 156, 10), a.fillStyle = l, a.fill(), a.strokeStyle = w, a.stroke(), a.fillStyle = p, a.font = `600 13px ${m}`, a.fillText("近一年创作热力图", 70, 226);
-        const P = /* @__PURE__ */ new Map();
-        (this.chartData.articles || []).forEach((u) => {
-          const f = u.date || u.name;
+        h.forEach((g, f) => {
+          const w = 52 + f * ($ + 12);
+          x(w, 108, $, 74, 10), e.fillStyle = l, e.fill(), e.strokeStyle = y, e.stroke(), e.fillStyle = i, e.font = `500 11.5px ${m}`, e.fillText(g.label, w + 16, 133), e.fillStyle = p, e.font = `700 22px ${m}`, e.fillText(g.value, w + 16, 164);
+        }), x(52, 200, s - 104, 156, 10), e.fillStyle = l, e.fill(), e.strokeStyle = y, e.stroke(), e.fillStyle = p, e.font = `600 13px ${m}`, e.fillText("近一年创作热力图", 70, 226);
+        const H = /* @__PURE__ */ new Map();
+        (this.chartData.articles || []).forEach((g) => {
+          const f = g.date || g.name;
           if (!f) return;
-          const _ = new Date(f);
-          if (Number.isNaN(_.valueOf())) return;
-          const A = j(_), K = u.total != null ? Number(u.total) : Number(u.articleTotal ?? u.count ?? 0);
-          P.set(A, (P.get(A) || 0) + K);
+          const w = new Date(f);
+          if (Number.isNaN(w.valueOf())) return;
+          const A = j(w), K = g.total != null ? Number(g.total) : Number(g.articleTotal ?? g.count ?? 0);
+          H.set(A, (H.get(A) || 0) + K);
         });
-        const D = Math.max(...Array.from(P.values()), 1), Z = t ? ["rgba(255,255,255,0.06)", S(e, 0.28), S(e, 0.5), S(e, 0.74), e] : ["#f1f5f9", S(e, 0.2), S(e, 0.45), S(e, 0.72), e], I = /* @__PURE__ */ new Date();
-        I.setHours(0, 0, 0, 0);
-        const O = new Date(I.getTime() - 364 * W), X = new Date(O);
+        const M = Math.max(...Array.from(H.values()), 1), Z = a ? ["rgba(255,255,255,0.06)", T(t, 0.28), T(t, 0.5), T(t, 0.74), t] : ["#f1f5f9", T(t, 0.2), T(t, 0.45), T(t, 0.72), t], N = /* @__PURE__ */ new Date();
+        N.setHours(0, 0, 0, 0);
+        const R = new Date(N.getTime() - 364 * L), X = new Date(R);
         X.setDate(X.getDate() - (X.getDay() + 6) % 7);
         const q = 11, G = 3.5;
-        for (let u = 0; u < 53; u++)
+        for (let g = 0; g < 53; g++)
           for (let f = 0; f < 7; f++) {
-            const _ = new Date(X.getTime() + (u * 7 + f) * W);
-            if (_ < O || _ > I) continue;
-            const A = P.get(j(_)) || 0, K = A === 0 ? 0 : Math.min(4, Math.ceil(A / D * 4));
-            a.fillStyle = Z[K], x(70 + u * (q + G), 244 + f * (q + G), q, q, 2.5), a.fill();
+            const w = new Date(X.getTime() + (g * 7 + f) * L);
+            if (w < R || w > N) continue;
+            const A = H.get(j(w)) || 0, K = A === 0 ? 0 : Math.min(4, Math.ceil(A / M * 4));
+            e.fillStyle = Z[K], x(70 + g * (q + G), 244 + f * (q + G), q, q, 2.5), e.fill();
           }
-        const r = 374, g = 224, v = 340, b = 52 + v + 16, F = s - 104 - v - 16;
-        x(52, r, v, g, 10), a.fillStyle = l, a.fill(), a.strokeStyle = w, a.stroke(), a.fillStyle = p, a.font = `600 13px ${m}`, a.fillText("分类分布 Top 5", 70, r + 28);
-        const z = this.normalizedCategories.slice(0, 5), E = Math.max(...z.map((u) => u.count), 1);
-        z.forEach((u, f) => {
-          const _ = r + 58 + f * 32;
-          a.fillStyle = p, a.font = `500 12px ${m}`, a.fillText(u.name.slice(0, 14), 70, _), a.fillStyle = o, a.textAlign = "right", a.fillText(`${u.count} 篇`, 52 + v - 18, _), a.textAlign = "left";
+        const r = 374, u = 224, v = 340, b = 52 + v + 16, F = s - 104 - v - 16;
+        x(52, r, v, u, 10), e.fillStyle = l, e.fill(), e.strokeStyle = y, e.stroke(), e.fillStyle = p, e.font = `600 13px ${m}`, e.fillText("分类分布 Top 5", 70, r + 28);
+        const D = this.normalizedCategories.slice(0, 5), P = Math.max(...D.map((g) => g.count), 1);
+        D.forEach((g, f) => {
+          const w = r + 58 + f * 32;
+          e.fillStyle = p, e.font = `500 12px ${m}`, e.fillText(g.name.slice(0, 14), 70, w), e.fillStyle = i, e.textAlign = "right", e.fillText(`${g.count} 篇`, 52 + v - 18, w), e.textAlign = "left";
           const A = v - 36;
-          x(70, _ + 7, A, 5, 2.5), a.fillStyle = t ? "rgba(255,255,255,0.07)" : "#e2e8f0", a.fill(), x(70, _ + 7, Math.max(8, u.count / E * A), 5, 2.5), a.fillStyle = S(e, Math.max(0.45, 1 - f * 0.12)), a.fill();
-        }), x(b, r, F, g, 10), a.fillStyle = l, a.fill(), a.strokeStyle = w, a.stroke(), a.fillStyle = p, a.font = `600 13px ${m}`, a.fillText("热门文章 Top 5", b + 18, r + 28), this.normalizedTopArticles.slice(0, 5).forEach((u, f) => {
-          const _ = r + 58 + f * 32;
-          x(b + 18, _ - 12, 20, 18, 5), a.fillStyle = f === 0 ? e : S(e, t ? 0.2 : 0.1), a.fill(), a.fillStyle = f === 0 ? "#ffffff" : e, a.font = `600 10.5px ${m}`, a.textAlign = "center", a.fillText(`0${f + 1}`, b + 28, _ + 1), a.textAlign = "left", a.fillStyle = p, a.font = `500 12px ${m}`;
-          const A = u.name.length > 24 ? `${u.name.slice(0, 24)}…` : u.name;
-          a.fillText(A, b + 46, _ + 1), a.fillStyle = o, a.textAlign = "right", a.fillText(B(u.views), b + F - 18, _ + 1), a.textAlign = "left";
+          x(70, w + 7, A, 5, 2.5), e.fillStyle = a ? "rgba(255,255,255,0.07)" : "#e2e8f0", e.fill(), x(70, w + 7, Math.max(8, g.count / P * A), 5, 2.5), e.fillStyle = T(t, Math.max(0.45, 1 - f * 0.12)), e.fill();
+        }), x(b, r, F, u, 10), e.fillStyle = l, e.fill(), e.strokeStyle = y, e.stroke(), e.fillStyle = p, e.font = `600 13px ${m}`, e.fillText("热门文章 Top 5", b + 18, r + 28), this.normalizedTopArticles.slice(0, 5).forEach((g, f) => {
+          const w = r + 58 + f * 32;
+          x(b + 18, w - 12, 20, 18, 5), e.fillStyle = f === 0 ? t : T(t, a ? 0.2 : 0.1), e.fill(), e.fillStyle = f === 0 ? "#ffffff" : t, e.font = `600 10.5px ${m}`, e.textAlign = "center", e.fillText(`0${f + 1}`, b + 28, w + 1), e.textAlign = "left", e.fillStyle = p, e.font = `500 12px ${m}`;
+          const A = g.name.length > 24 ? `${g.name.slice(0, 24)}…` : g.name;
+          e.fillText(A, b + 46, w + 1), e.fillStyle = i, e.textAlign = "right", e.fillText(E(g.views), b + F - 18, w + 1), e.textAlign = "left";
         });
-        const L = document.createElement("a");
-        L.download = `site-statistics-${j(/* @__PURE__ */ new Date())}.png`, L.href = c.toDataURL("image/png"), L.click();
+        const O = document.createElement("a");
+        O.download = `site-statistics-${j(/* @__PURE__ */ new Date())}.png`, O.href = c.toDataURL("image/png"), O.click();
       } finally {
         this.exporting = !1;
       }
     }
   }
-  handleLegendHover(t) {
-    if (this.activeTagIndex = t, !this.tagsChart) return;
-    const e = t ?? this.pinnedTagIndex;
-    this.tagsChart.setActiveElements(e !== null ? [{ datasetIndex: 0, index: e }] : []), this.tagsChart.update("none");
+  handleLegendHover(a) {
+    if (this.activeTagIndex = a, !this.tagsChart) return;
+    const t = a ?? this.pinnedTagIndex;
+    this.tagsChart.setActiveElements(t !== null ? [{ datasetIndex: 0, index: t }] : []), this.tagsChart.update("none");
   }
-  handleLegendClick(t) {
-    this.pinnedTagIndex = this.pinnedTagIndex === t ? null : t, this.tagsChart && (this.tagsChart.setActiveElements(
+  handleLegendClick(a) {
+    this.pinnedTagIndex = this.pinnedTagIndex === a ? null : a, this.tagsChart && (this.tagsChart.setActiveElements(
       this.pinnedTagIndex !== null ? [{ datasetIndex: 0, index: this.pinnedTagIndex }] : []
     ), this.tagsChart.update("none"));
   }
   clearPinnedTag() {
     this.pinnedTagIndex = null, this.activeTagIndex = null, this.tagsChart && (this.tagsChart.setActiveElements([]), this.tagsChart.update("none"));
   }
-  handleHeatmapCellEnter(t, e, i, s, n) {
-    const c = t.currentTarget, a = this.renderRoot.querySelector(".heatmap-card");
-    if (!a || !c) return;
-    let y = "无发布记录";
-    this.heatmapFilter === "articles" ? y = s.articleTotal > 0 ? `${s.articleTotal} 篇文章` : "无文章发布" : this.heatmapFilter === "moments" ? y = s.momentTotal > 0 ? `${s.momentTotal} 条瞬间` : "无瞬间发布" : n ? s.articleTotal > 0 && s.momentTotal > 0 ? y = `${s.articleTotal} 篇文章 · ${s.momentTotal} 条瞬间` : s.articleTotal > 0 ? y = `${s.articleTotal} 篇文章` : s.momentTotal > 0 && (y = `${s.momentTotal} 条瞬间`) : s.articleTotal > 0 && (y = `${s.articleTotal} 篇文章`);
-    const C = a.getBoundingClientRect(), l = c.getBoundingClientRect(), w = 156;
-    let p = l.left - C.left + l.width / 2 - w / 2, o = l.top - C.top - 56, m = !1;
-    p = Math.max(4, Math.min(p, Math.max(4, C.width - w - 4))), o < 0 && (o = l.bottom - C.top + 10, m = !0), this.tooltip = {
+  handleHeatmapCellEnter(a, t, o, s, n) {
+    const c = a.currentTarget, e = this.renderRoot.querySelector(".heatmap-card");
+    if (!e || !c) return;
+    let k = "无发布记录";
+    this.heatmapFilter === "articles" ? k = s.articleTotal > 0 ? `${s.articleTotal} 篇文章` : "无文章发布" : this.heatmapFilter === "moments" ? k = s.momentTotal > 0 ? `${s.momentTotal} 条瞬间` : "无瞬间发布" : n ? s.articleTotal > 0 && s.momentTotal > 0 ? k = `${s.articleTotal} 篇文章 · ${s.momentTotal} 条瞬间` : s.articleTotal > 0 ? k = `${s.articleTotal} 篇文章` : s.momentTotal > 0 && (k = `${s.momentTotal} 条瞬间`) : s.articleTotal > 0 && (k = `${s.articleTotal} 篇文章`);
+    const C = e.getBoundingClientRect(), l = c.getBoundingClientRect(), y = 156;
+    let p = l.left - C.left + l.width / 2 - y / 2, i = l.top - C.top - 56, m = !1;
+    p = Math.max(4, Math.min(p, Math.max(4, C.width - y - 4))), i < 0 && (i = l.bottom - C.top + 10, m = !0), this.tooltip = {
       visible: !0,
       below: m,
       x: Math.round(p),
-      y: Math.round(o),
-      dateLabel: `${e} · ${i}`,
-      detail: y
+      y: Math.round(i),
+      dateLabel: `${t} · ${o}`,
+      detail: k
     };
   }
   handleHeatmapLeave() {
@@ -1517,13 +1505,13 @@ let T = class extends st {
      ======================================================================== */
   renderOverviewStrip() {
     if (!this.enabledTypes.includes("overview") && !this.enabledTypes.includes("summary"))
-      return k;
-    const t = this.chartData?.summary, e = t?.totalPosts ?? this.normalizedTopArticles.length, i = t?.totalViews ?? this.normalizedTopArticles.reduce((c, a) => c + a.views, 0), s = t?.totalComments ?? this.normalizedComments.reduce((c, a) => c + a.count, 0), n = t?.runningDays ?? 0;
+      return _;
+    const a = this.chartData?.summary, t = a?.totalPosts ?? this.normalizedTopArticles.length, o = a?.totalViews ?? this.normalizedTopArticles.reduce((c, e) => c + e.views, 0), s = a?.totalComments ?? this.normalizedComments.reduce((c, e) => c + e.count, 0), n = a?.runningDays ?? 0;
     return d`
       <div class="overview-wrap" aria-label="站内数据概览">
         <div class="overview-bar">
           <span class="overview-bar__title">
-            全站内容概览${t?.siteStartDate ? ` · 始于 ${t.siteStartDate}` : ""}
+            全站内容概览${a?.siteStartDate ? ` · 始于 ${a.siteStartDate}` : ""}
           </span>
           <button
             type="button"
@@ -1539,28 +1527,28 @@ let T = class extends st {
           <div class="overview-cell">
             <span class="overview-icon">${U.article}</span>
             <div class="overview-body">
-              <span class="overview-val" title=${H(e)}>${B(e)}</span>
+              <span class="overview-val" title=${B(t)}>${E(t)}</span>
               <span class="overview-label">已发布文章</span>
             </div>
           </div>
           <div class="overview-cell">
             <span class="overview-icon">${U.eye}</span>
             <div class="overview-body">
-              <span class="overview-val" title="${H(i)} 次阅读">${B(i)}</span>
+              <span class="overview-val" title="${B(o)} 次阅读">${E(o)}</span>
               <span class="overview-label">全站总阅读</span>
             </div>
           </div>
           <div class="overview-cell">
             <span class="overview-icon">${U.comment}</span>
             <div class="overview-body">
-              <span class="overview-val" title=${H(s)}>${B(s)}</span>
+              <span class="overview-val" title=${B(s)}>${E(s)}</span>
               <span class="overview-label">累计评论</span>
             </div>
           </div>
           <div class="overview-cell">
             <span class="overview-icon">${U.clock}</span>
             <div class="overview-body">
-              <span class="overview-val">${n > 0 ? `${H(n)} 天` : `${this.normalizedTags.length}`}</span>
+              <span class="overview-val">${n > 0 ? `${B(n)} 天` : `${this.normalizedTags.length}`}</span>
               <span class="overview-label">${n > 0 ? "已稳定运行" : "活跃标签"}</span>
             </div>
           </div>
@@ -1569,26 +1557,26 @@ let T = class extends st {
     `;
   }
   renderTaxonomySection() {
-    const t = this.enabledTypes, e = t.includes("tags"), i = t.includes("categories");
-    if (!e && !i) return k;
-    const s = this.normalizedTags, n = this.normalizedCategories, c = s.reduce((h, $) => h + $.count, 0), a = n.reduce((h, $) => h + $.count, 0), y = Math.max(...n.map((h) => h.count), 1), C = Math.max(0, (this.chartData?.tags?.length || 0) - s.length), l = Math.max(0, (this.chartData?.categories?.length || 0) - n.length), w = this.activeTagIndex ?? this.pinnedTagIndex, p = w !== null ? s[w] : null, o = s.slice(0, 7), m = this.categoriesExpanded ? n : n.slice(0, 6), x = (e && s.length > 0 ? 1 : 0) + (i && n.length > 0 ? 1 : 0);
+    const a = this.enabledTypes, t = a.includes("tags"), o = a.includes("categories");
+    if (!t && !o) return _;
+    const s = this.normalizedTags, n = this.normalizedCategories, c = s.reduce((h, $) => h + $.count, 0), e = n.reduce((h, $) => h + $.count, 0), k = Math.max(...n.map((h) => h.count), 1), C = Math.max(0, (this.chartData?.tags?.length || 0) - s.length), l = Math.max(0, (this.chartData?.categories?.length || 0) - n.length), y = this.activeTagIndex ?? this.pinnedTagIndex, p = y !== null ? s[y] : null, i = s.slice(0, 7), m = this.categoriesExpanded ? n : n.slice(0, 6), x = (t && s.length > 0 ? 1 : 0) + (o && n.length > 0 ? 1 : 0);
     return d`
       <section class="section">
         <header class="section__header">
           <div class="section__heading">
-            <div class="section__title">${e && i ? "标签与分类分布" : e ? "标签分布统计" : "分类分布统计"}</div>
-            <div class="section__subtitle">${e && i ? "站内已使用标签与分类的文章归属占比" : e ? "按文章关联数量排序的标签分布" : "按文章数量排序的分类占比"}</div>
+            <div class="section__title">${t && o ? "标签与分类分布" : t ? "标签分布统计" : "分类分布统计"}</div>
+            <div class="section__subtitle">${t && o ? "站内已使用标签与分类的文章归属占比" : t ? "按文章关联数量排序的标签分布" : "按文章数量排序的分类占比"}</div>
           </div>
           <div class="section__right">
-            ${e ? d`<span class="stat-pill">标签 <strong>${s.length}</strong></span>` : k}
-            ${i ? d`<span class="stat-pill">分类 <strong>${n.length}</strong></span>` : k}
+            ${t ? d`<span class="stat-pill">标签 <strong>${s.length}</strong></span>` : _}
+            ${o ? d`<span class="stat-pill">分类 <strong>${n.length}</strong></span>` : _}
           </div>
         </header>
 
         <div class="section__body">
           ${x === 0 ? d`<div class="state-card">暂无标签或分类数据</div>` : d`
                 <div class="taxonomy-grid ${x === 1 ? "is-single" : ""}">
-                  ${e && s.length > 0 ? d`
+                  ${t && s.length > 0 ? d`
                         <div class="panel">
                           <div class="panel__head">
                             <span class="panel__title">标签分布</span>
@@ -1597,7 +1585,7 @@ let T = class extends st {
                                     <button type="button" class="text-link-btn" @click=${this.clearPinnedTag}>
                                       取消锁定
                                     </button>
-                                  ` : k}
+                                  ` : _}
                               <span class="panel__badge">
                                 ${s.length} 个已使用${C > 0 ? ` · ${C} 个未使用` : ""}
                               </span>
@@ -1609,33 +1597,33 @@ let T = class extends st {
                               <canvas id="tags-canvas"></canvas>
                               <div class="donut-center">
                                 <span class="donut-total">
-                                  ${p ? B(p.count) : B(s.length)}
+                                  ${p ? E(p.count) : E(s.length)}
                                 </span>
                                 <span class="donut-caption">
                                   ${p ? p.name : "活跃标签"}
                                 </span>
-                                ${p ? d`<span class="donut-sub">${tt(p.count, c)}</span>` : k}
+                                ${p ? d`<span class="donut-sub">${tt(p.count, c)}</span>` : _}
                               </div>
                             </div>
 
-                            <ul class="legend ${w !== null ? "has-focus" : ""}">
-                              ${o.map((h, $) => {
-      const P = this.palette[$ % this.palette.length], D = this.activeTagIndex === $, Z = this.pinnedTagIndex === $;
+                            <ul class="legend ${y !== null ? "has-focus" : ""}">
+                              ${i.map((h, $) => {
+      const H = this.palette[$ % this.palette.length], M = this.activeTagIndex === $, Z = this.pinnedTagIndex === $;
       return d`
                                   <li
-                                    class="legend__item ${D ? "is-active" : ""} ${Z ? "is-pinned" : ""}"
+                                    class="legend__item ${M ? "is-active" : ""} ${Z ? "is-pinned" : ""}"
                                     @mouseenter=${() => this.handleLegendHover($)}
                                     @mouseleave=${() => this.handleLegendHover(null)}
                                     @click=${() => this.handleLegendClick($)}
                                   >
                                     <span class="legend__left">
-                                      <span class="legend__dot" style="background:${P}"></span>
+                                      <span class="legend__dot" style="background:${H}"></span>
                                       ${h.permalink ? d`
                                             <a
                                               class="entity-link"
                                               href=${h.permalink}
                                               title=${h.name}
-                                              @click=${(I) => I.stopPropagation()}
+                                              @click=${(N) => N.stopPropagation()}
                                             >
                                               <span class="legend__label">${h.name}</span>
                                               <span class="entity-link__arrow">↗</span>
@@ -1649,12 +1637,12 @@ let T = class extends st {
                                   </li>
                                 `;
     })}
-                              ${s.length > 7 ? d`<li class="legend__more">其余 ${s.length - 7} 个标签已归入图表展示</li>` : k}
+                              ${s.length > 7 ? d`<li class="legend__more">其余 ${s.length - 7} 个标签已归入图表展示</li>` : _}
                             </ul>
                           </div>
                         </div>
-                      ` : k}
-                  ${i && n.length > 0 ? d`
+                      ` : _}
+                  ${o && n.length > 0 ? d`
                         <div class="panel">
                           <div class="panel__head">
                             <span class="panel__title">分类占比</span>
@@ -1665,7 +1653,7 @@ let T = class extends st {
 
                           <ul class="dist-list">
                             ${m.map((h, $) => {
-      const P = Math.max(4, Math.round(h.count / y * 100)), D = Math.max(0.42, 1 - $ * 0.08);
+      const H = Math.max(4, Math.round(h.count / k * 100)), M = Math.max(0.42, 1 - $ * 0.08);
       return d`
                                 <li class="dist-item">
                                   <div class="dist-meta">
@@ -1677,11 +1665,11 @@ let T = class extends st {
                                         ` : d`<span class="dist-name" title=${h.name}>${h.name}</span>`}
                                     <span class="dist-values">
                                       <span class="dist-count">${h.count} 篇</span>
-                                      <span class="dist-pct">${tt(h.count, a)}</span>
+                                      <span class="dist-pct">${tt(h.count, e)}</span>
                                     </span>
                                   </div>
                                   <div class="dist-track">
-                                    <div class="dist-fill" style="width:${P}%;opacity:${D.toFixed(2)}"></div>
+                                    <div class="dist-fill" style="width:${H}%;opacity:${M.toFixed(2)}"></div>
                                   </div>
                                 </li>
                               `;
@@ -1689,7 +1677,7 @@ let T = class extends st {
                           </ul>
 
                           <div class="panel__footer">
-                            <span>分类关联总计 ${H(a)} 篇</span>
+                            <span>分类关联总计 ${B(e)} 篇</span>
                             ${n.length > 6 ? d`
                                   <button
                                     type="button"
@@ -1700,10 +1688,10 @@ let T = class extends st {
                                   >
                                     ${this.categoriesExpanded ? "收起" : `展开全部 (${n.length})`}
                                   </button>
-                                ` : k}
+                                ` : _}
                           </div>
                         </div>
-                      ` : k}
+                      ` : _}
                 </div>
               `}
         </div>
@@ -1711,63 +1699,63 @@ let T = class extends st {
     `;
   }
   renderHeatmapSection() {
-    if (!this.enabledTypes.includes("articles")) return k;
-    const t = !!this.chartData?.enableMomentHeatmap, e = /* @__PURE__ */ new Map();
+    if (!this.enabledTypes.includes("articles")) return _;
+    const a = !!this.chartData?.enableMomentHeatmap, t = /* @__PURE__ */ new Map();
     (this.chartData?.articles || []).forEach((r) => {
-      const g = r.date || r.name;
-      if (!g) return;
-      const v = new Date(g);
+      const u = r.date || r.name;
+      if (!u) return;
+      const v = new Date(u);
       if (Number.isNaN(v.valueOf())) return;
       v.setHours(0, 0, 0, 0);
-      const b = j(v), F = Number(r.articleTotal ?? r.total ?? r.count ?? 0), z = Number(r.momentTotal ?? 0), E = r.total != null ? Number(r.total) : F + z, Y = Number.isFinite(E) ? E : F + z, L = e.get(b) || { total: 0, articleTotal: 0, momentTotal: 0 };
-      e.set(b, {
-        total: L.total + Y,
-        articleTotal: L.articleTotal + F,
-        momentTotal: L.momentTotal + z
+      const b = j(v), F = Number(r.articleTotal ?? r.total ?? r.count ?? 0), D = Number(r.momentTotal ?? 0), P = r.total != null ? Number(r.total) : F + D, Y = Number.isFinite(P) ? P : F + D, O = t.get(b) || { total: 0, articleTotal: 0, momentTotal: 0 };
+      t.set(b, {
+        total: O.total + Y,
+        articleTotal: O.articleTotal + F,
+        momentTotal: O.momentTotal + D
       });
     });
-    const i = /* @__PURE__ */ new Date();
-    i.setHours(0, 0, 0, 0);
-    const s = new Date(i.getTime() - 364 * W);
-    let n = !1, c = 0, a = 0, y = 0, C = 0, l = 0, w = "", p = 0, o = 0;
+    const o = /* @__PURE__ */ new Date();
+    o.setHours(0, 0, 0, 0);
+    const s = new Date(o.getTime() - 364 * L);
+    let n = !1, c = 0, e = 0, k = 0, C = 0, l = 0, y = "", p = 0, i = 0;
     const m = (r) => this.heatmapFilter === "articles" ? r.articleTotal : this.heatmapFilter === "moments" ? r.momentTotal : r.total;
-    for (let r = s.getTime(); r <= i.getTime(); r += W) {
-      const g = j(new Date(r)), v = e.get(g);
-      v && (c += v.articleTotal, a += v.momentTotal, v.momentTotal > 0 && (n = !0));
+    for (let r = s.getTime(); r <= o.getTime(); r += L) {
+      const u = j(new Date(r)), v = t.get(u);
+      v && (c += v.articleTotal, e += v.momentTotal, v.momentTotal > 0 && (n = !0));
       const b = v ? m(v) : 0;
-      b > 0 ? (y += b, C += 1, o += 1, o > p && (p = o), b > l && (l = b, w = g)) : o = 0;
+      b > 0 ? (k += b, C += 1, i += 1, i > p && (p = i), b > l && (l = b, y = u)) : i = 0;
     }
-    const x = new Date(s), V = (x.getDay() + 6) % 7;
-    x.setDate(x.getDate() - V);
-    const R = Math.floor((i.getTime() - x.getTime()) / W) + 1, h = Math.ceil(R / 7), $ = Array.from({ length: h }, (r, g) => new Date(x.getTime() + g * 7 * W)), P = [], D = new Date(s.getFullYear(), s.getMonth(), 1), Z = new Date(i.getFullYear(), i.getMonth(), 1);
-    for (; D <= Z; ) {
-      const r = new Date(D), g = new Date(D.getFullYear(), D.getMonth() + 1, 0), v = r < s ? new Date(s) : r, b = g > i ? new Date(i) : g, F = Math.floor((v.getTime() - x.getTime()) / W), z = Math.floor((b.getTime() - x.getTime()) / W), E = Math.max(0, Math.min(h - 1, Math.floor(F / 7))), Y = Math.max(E + 1, Math.min(h, Math.floor(z / 7) + 1));
-      P.push({ label: ut[D.getMonth()], start: E, end: Y }), D.setMonth(D.getMonth() + 1);
+    const x = new Date(s), W = (x.getDay() + 6) % 7;
+    x.setDate(x.getDate() - W);
+    const I = Math.floor((o.getTime() - x.getTime()) / L) + 1, h = Math.ceil(I / 7), $ = Array.from({ length: h }, (r, u) => new Date(x.getTime() + u * 7 * L)), H = [], M = new Date(s.getFullYear(), s.getMonth(), 1), Z = new Date(o.getFullYear(), o.getMonth(), 1);
+    for (; M <= Z; ) {
+      const r = new Date(M), u = new Date(M.getFullYear(), M.getMonth() + 1, 0), v = r < s ? new Date(s) : r, b = u > o ? new Date(o) : u, F = Math.floor((v.getTime() - x.getTime()) / L), D = Math.floor((b.getTime() - x.getTime()) / L), P = Math.max(0, Math.min(h - 1, Math.floor(F / 7))), Y = Math.max(P + 1, Math.min(h, Math.floor(D / 7) + 1));
+      H.push({ label: gt[M.getMonth()], start: P, end: Y }), M.setMonth(M.getMonth() + 1);
     }
-    const I = [];
-    let O = 0;
-    P.forEach((r) => {
-      const g = Math.max(O, r.start), v = Math.min(h, Math.max(g + 1, r.end));
-      if (g >= h) return;
-      g > O && I.push({ label: "", span: g - O, placeholder: !0 });
-      const b = Math.max(1, v - g);
-      I.push({ label: b >= 2 ? r.label : "", span: b }), O = v;
-    }), O < h && I.push({ label: "", span: h - O, placeholder: !0 });
+    const N = [];
+    let R = 0;
+    H.forEach((r) => {
+      const u = Math.max(R, r.start), v = Math.min(h, Math.max(u + 1, r.end));
+      if (u >= h) return;
+      u > R && N.push({ label: "", span: u - R, placeholder: !0 });
+      const b = Math.max(1, v - u);
+      N.push({ label: b >= 2 ? r.label : "", span: b }), R = v;
+    }), R < h && N.push({ label: "", span: h - R, placeholder: !0 });
     const X = (r) => {
       if (!r || !l) return 0;
       if (l <= 1) return r > 0 ? 4 : 0;
       if (l === 2) return r === 1 ? 2 : 4;
-      const g = Math.max(1, Math.ceil(l * 0.25)), v = Math.max(g + 1, Math.ceil(l * 0.5)), b = Math.max(v + 1, Math.ceil(l * 0.75));
-      return r >= b ? 4 : r >= v ? 3 : r >= g ? 2 : 1;
-    }, q = t && n, G = `repeat(${h}, ${this.heatmapCellPx}px)`;
+      const u = Math.max(1, Math.ceil(l * 0.25)), v = Math.max(u + 1, Math.ceil(l * 0.5)), b = Math.max(v + 1, Math.ceil(l * 0.75));
+      return r >= b ? 4 : r >= v ? 3 : r >= u ? 2 : 1;
+    }, q = a && n, G = `repeat(${h}, minmax(9px, 1fr))`;
     return d`
       <section class="section">
         <header class="section__header">
           <div class="section__heading">
             <div class="section__title">创作活跃度</div>
-            ${this.compact ? k : d`
+            ${this.compact ? _ : d`
                   <div class="section__subtitle">
-                    ${t ? "近一年文章与瞬间的每日发布热力矩阵" : "近一年每日文章发布热力矩阵"}
+                    ${a ? "近一年文章与瞬间的每日发布热力矩阵" : "近一年每日文章发布热力矩阵"}
                   </div>
                 `}
           </div>
@@ -1789,24 +1777,24 @@ let T = class extends st {
                     `
     )}
                 </div>
-              ` : k}
+              ` : _}
         </header>
 
-        ${e.size === 0 ? d`<div class="section__body"><div class="state-card">暂无发布记录</div></div>` : d`
-              ${this.compact ? k : d`
+        ${t.size === 0 ? d`<div class="section__body"><div class="state-card">暂无发布记录</div></div>` : d`
+              ${this.compact ? _ : d`
                     <div class="heatmap-stats-strip">
                       ${q && this.heatmapFilter === "all" ? d`
-                            <span class="heatmap-stat-cell">文章 <strong>${H(c)}</strong></span>
-                            <span class="heatmap-stat-cell">瞬间 <strong>${H(a)}</strong></span>
+                            <span class="heatmap-stat-cell">文章 <strong>${B(c)}</strong></span>
+                            <span class="heatmap-stat-cell">瞬间 <strong>${B(e)}</strong></span>
                           ` : d`
                             <span class="heatmap-stat-cell">
                               ${this.heatmapFilter === "moments" ? "近一年瞬间" : "近一年发布"}
-                              <strong>${H(y)}</strong>
+                              <strong>${B(k)}</strong>
                             </span>
                           `}
                       <span class="heatmap-stat-cell">活跃 <strong>${C}</strong> 天</span>
                       <span class="heatmap-stat-cell">最长连更 <strong>${p}</strong> 天</span>
-                      <span class="heatmap-stat-cell" title=${w ? `峰值日期：${w}` : ""}>
+                      <span class="heatmap-stat-cell" title=${y ? `峰值日期：${y}` : ""}>
                         单日峰值 <strong>${l}</strong>
                       </span>
                     </div>
@@ -1814,11 +1802,7 @@ let T = class extends st {
 
               <div class="section__body">
                 <div class="heatmap-scroll">
-                  <div
-                    class="heatmap-card"
-                    style="--hm-cell:${this.heatmapCellPx}px;--hm-gap:3px"
-                    @mouseleave=${this.handleHeatmapLeave}
-                  >
+                  <div class="heatmap-card" @mouseleave=${this.handleHeatmapLeave}>
                     ${this.tooltip.visible ? d`
                           <div
                             class="heatmap__tooltip ${this.tooltip.below ? "is-below" : ""}"
@@ -1827,15 +1811,15 @@ let T = class extends st {
                             <strong>${this.tooltip.dateLabel}</strong>
                             <span>${this.tooltip.detail}</span>
                           </div>
-                        ` : k}
+                        ` : _}
 
                     <div class="heatmap">
                       <div class="heatmap__weekdays">
-                        ${["一", "二", "三", "四", "五", "六", "日"].map((r, g) => d`<div class="heatmap__weekday ${g === 0 || g === 2 || g === 4 || g === 6 ? "" : "is-hidden"}">${r}</div>`)}
+                        ${["一", "二", "三", "四", "五", "六", "日"].map((r, u) => d`<div class="heatmap__weekday ${u === 0 || u === 2 || u === 4 || u === 6 ? "" : "is-hidden"}">${r}</div>`)}
                       </div>
 
                       <div class="heatmap__months" style="grid-template-columns:${G}">
-                        ${I.map(
+                        ${N.map(
       (r) => d`
                             <div class="heatmap__month" style="grid-column:span ${r.span}">
                               ${r.label}
@@ -1848,19 +1832,19 @@ let T = class extends st {
                         ${$.map(
       (r) => d`
                             <div class="heatmap__column">
-                              ${Array.from({ length: 7 }, (g, v) => {
-        const b = new Date(r.getTime() + v * W);
-        if (!(b >= s && b <= i))
+                              ${Array.from({ length: 7 }, (u, v) => {
+        const b = new Date(r.getTime() + v * L);
+        if (!(b >= s && b <= o))
           return d`<div class="heatmap__day is-outside"></div>`;
-        const z = j(b), E = e.get(z) || { total: 0, articleTotal: 0, momentTotal: 0 }, Y = m(E), L = X(Y), u = mt[b.getDay()];
+        const D = j(b), P = t.get(D) || { total: 0, articleTotal: 0, momentTotal: 0 }, Y = m(P), O = X(Y), g = mt[b.getDay()];
         return d`
                                   <div
                                     class="heatmap__day"
-                                    data-level=${L}
+                                    data-level=${O}
                                     tabindex="0"
-                                    aria-label="${z} ${u}: ${Y}"
-                                    @mouseenter=${(f) => this.handleHeatmapCellEnter(f, z, u, E, t)}
-                                    @focus=${(f) => this.handleHeatmapCellEnter(f, z, u, E, t)}
+                                    aria-label="${D} ${g}: ${Y}"
+                                    @mouseenter=${(f) => this.handleHeatmapCellEnter(f, D, g, P, a)}
+                                    @focus=${(f) => this.handleHeatmapCellEnter(f, D, g, P, a)}
                                     @mouseleave=${this.handleHeatmapLeave}
                                     @blur=${this.handleHeatmapLeave}
                                   ></div>
@@ -1872,7 +1856,7 @@ let T = class extends st {
                       </div>
 
                       <div class="heatmap__footer">
-                        <span class="heatmap__range">${j(s)} 至 ${j(i)}</span>
+                        <span class="heatmap__range">${j(s)} 至 ${j(o)}</span>
                         <div class="heatmap__legend">
                           <span>少</span>
                           ${[0, 1, 2, 3, 4].map(
@@ -1890,25 +1874,25 @@ let T = class extends st {
     `;
   }
   renderMonthlyTrendSection() {
-    if (!this.enabledTypes.includes("monthlyTrend")) return k;
-    const t = this.normalizedMonthlyTrend, e = t.reduce((s, n) => s + n.total, 0), i = !!this.chartData?.enableMomentHeatmap && t.some((s) => s.momentCount > 0);
+    if (!this.enabledTypes.includes("monthlyTrend")) return _;
+    const a = this.normalizedMonthlyTrend, t = a.reduce((s, n) => s + n.total, 0), o = !!this.chartData?.enableMomentHeatmap && a.some((s) => s.momentCount > 0);
     return d`
       <section class="section">
         <header class="section__header">
           <div class="section__heading">
             <div class="section__title">月度创作趋势</div>
-            ${this.compact ? k : d`<div class="section__subtitle">近 12 个月内容发布节奏变化</div>`}
+            ${this.compact ? _ : d`<div class="section__subtitle">近 12 个月内容发布节奏变化</div>`}
           </div>
           <div class="section__right">
             <span class="trend-dot-label">
               <span class="trend-dot" style="background:var(--ds-accent)"></span>文章
             </span>
-            ${i ? d`
+            ${o ? d`
                   <span class="trend-dot-label">
                     <span class="trend-dot" style="background:var(--ds-live)"></span>瞬间
                   </span>
-                ` : k}
-            <span class="stat-pill">近 12 月 <strong>${H(e)}</strong></span>
+                ` : _}
+            <span class="stat-pill">近 12 月 <strong>${B(t)}</strong></span>
           </div>
         </header>
         <div class="section__body">
@@ -1920,8 +1904,8 @@ let T = class extends st {
     `;
   }
   renderCommentsSection() {
-    if (!this.enabledTypes.includes("comments")) return k;
-    const t = this.normalizedComments, e = t.reduce((s, n) => s + n.count, 0), i = Math.max(180, t.length * 34 + 32);
+    if (!this.enabledTypes.includes("comments")) return _;
+    const a = this.normalizedComments, t = a.reduce((s, n) => s + n.count, 0), o = Math.max(180, a.length * 34 + 32);
     return d`
       <section class="section">
         <header class="section__header">
@@ -1929,16 +1913,16 @@ let T = class extends st {
             <div class="section__title">评论活跃榜</div>
             <div class="section__subtitle">按评论次数排名的站内活跃读者</div>
           </div>
-          ${t.length > 0 ? d`
+          ${a.length > 0 ? d`
                 <div class="section__right">
-                  <span class="stat-pill">Top <strong>${t.length}</strong></span>
-                  <span class="stat-pill">累计 <strong>${H(e)}</strong> 条</span>
+                  <span class="stat-pill">Top <strong>${a.length}</strong></span>
+                  <span class="stat-pill">累计 <strong>${B(t)}</strong> 条</span>
                 </div>
-              ` : k}
+              ` : _}
         </header>
         <div class="section__body">
-          ${t.length === 0 ? d`<div class="state-card">暂无评论数据</div>` : d`
-                <div class="canvas-wrap" style="height:${i}px">
+          ${a.length === 0 ? d`<div class="state-card">暂无评论数据</div>` : d`
+                <div class="canvas-wrap" style="height:${o}px">
                   <canvas id="comments-canvas"></canvas>
                 </div>
               `}
@@ -1947,8 +1931,8 @@ let T = class extends st {
     `;
   }
   renderTopArticlesSection() {
-    if (!this.enabledTypes.includes("topArticles")) return k;
-    const t = this.normalizedTopArticles, e = t.reduce((s, n) => s + n.views, 0), i = Math.max(...t.map((s) => s.views), 1);
+    if (!this.enabledTypes.includes("topArticles")) return _;
+    const a = this.normalizedTopArticles, t = a.reduce((s, n) => s + n.views, 0), o = Math.max(...a.map((s) => s.views), 1);
     return d`
       <section class="section">
         <header class="section__header">
@@ -1956,18 +1940,18 @@ let T = class extends st {
             <div class="section__title">热门文章排行</div>
             <div class="section__subtitle">按累计阅读量排序的站内热门内容，点击标题可直达阅读</div>
           </div>
-          ${t.length > 0 ? d`
+          ${a.length > 0 ? d`
                 <div class="section__right">
-                  <span class="stat-pill">Top <strong>${t.length}</strong></span>
-                  <span class="stat-pill">总阅读 <strong>${B(e)}</strong></span>
+                  <span class="stat-pill">Top <strong>${a.length}</strong></span>
+                  <span class="stat-pill">总阅读 <strong>${E(t)}</strong></span>
                 </div>
-              ` : k}
+              ` : _}
         </header>
         <div class="section__body">
-          ${t.length === 0 ? d`<div class="state-card">暂无热门文章数据</div>` : d`
+          ${a.length === 0 ? d`<div class="state-card">暂无热门文章数据</div>` : d`
                 <ol class="rank-list">
-                  ${t.map((s, n) => {
-      const c = n + 1, a = Math.max(4, Math.round(s.views / i * 100)), y = n < 3 ? 1 : Math.max(0.36, 0.72 - (n - 3) * 0.05), C = c === 1 ? "is-first" : c <= 3 ? "is-top" : "";
+                  ${a.map((s, n) => {
+      const c = n + 1, e = Math.max(4, Math.round(s.views / o * 100)), k = n < 3 ? 1 : Math.max(0.36, 0.72 - (n - 3) * 0.05), C = c === 1 ? "is-first" : c <= 3 ? "is-top" : "";
       return d`
                       <li class="rank-item">
                         <span class="rank-num ${C}">
@@ -1981,11 +1965,11 @@ let T = class extends st {
                                 </a>
                               ` : d`<div class="rank-title" title=${s.name}>${s.name}</div>`}
                           <div class="rank-track">
-                            <div class="rank-fill" style="width:${a}%;opacity:${y.toFixed(2)}"></div>
+                            <div class="rank-fill" style="width:${e}%;opacity:${k.toFixed(2)}"></div>
                           </div>
                         </div>
-                        <div class="rank-value" title="${H(s.views)} 次阅读">
-                          <span class="rank-views">${B(s.views)}</span>
+                        <div class="rank-value" title="${B(s.views)} 次阅读">
+                          <span class="rank-views">${E(s.views)}</span>
                           <span class="rank-unit">阅读</span>
                         </div>
                       </li>
@@ -2026,49 +2010,46 @@ let T = class extends st {
     `;
   }
 };
-T.styles = ct;
-M([
+S.styles = ct;
+z([
   et({ type: String, attribute: "data-types" })
-], T.prototype, "dataTypes", 2);
-M([
+], S.prototype, "dataTypes", 2);
+z([
   et({ type: String, attribute: "accent-color" })
-], T.prototype, "accentColor", 2);
-M([
+], S.prototype, "accentColor", 2);
+z([
   et({ type: Boolean, reflect: !0 })
-], T.prototype, "compact", 2);
-M([
-  N()
-], T.prototype, "loading", 2);
-M([
-  N()
-], T.prototype, "exporting", 2);
-M([
-  N()
-], T.prototype, "error", 2);
-M([
-  N()
-], T.prototype, "chartData", 2);
-M([
-  N()
-], T.prototype, "activeTagIndex", 2);
-M([
-  N()
-], T.prototype, "pinnedTagIndex", 2);
-M([
-  N()
-], T.prototype, "categoriesExpanded", 2);
-M([
-  N()
-], T.prototype, "heatmapFilter", 2);
-M([
-  N()
-], T.prototype, "heatmapCellPx", 2);
-M([
-  N()
-], T.prototype, "tooltip", 2);
-T = M([
+], S.prototype, "compact", 2);
+z([
+  V()
+], S.prototype, "loading", 2);
+z([
+  V()
+], S.prototype, "exporting", 2);
+z([
+  V()
+], S.prototype, "error", 2);
+z([
+  V()
+], S.prototype, "chartData", 2);
+z([
+  V()
+], S.prototype, "activeTagIndex", 2);
+z([
+  V()
+], S.prototype, "pinnedTagIndex", 2);
+z([
+  V()
+], S.prototype, "categoriesExpanded", 2);
+z([
+  V()
+], S.prototype, "heatmapFilter", 2);
+z([
+  V()
+], S.prototype, "tooltip", 2);
+S = z([
   nt("site-charts")
-], T);
+], S);
 export {
-  T as SiteCharts
+  S as SiteCharts
 };

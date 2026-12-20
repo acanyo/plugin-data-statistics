@@ -327,7 +327,7 @@ const DataStatisticsBlock = Node.create({
       setup() {
         return () =>
           h(MdiDeleteForeverOutline as any, {
-            style: { color: "#ef4444" }
+            style: { color: "var(--ui-color-danger)" }
           });
       }
     });
